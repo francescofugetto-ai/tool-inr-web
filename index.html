@@ -204,10 +204,11 @@ html.js.motore-ko #nomotore{display:block}
 <header class="hero">
   <div class="kicker">Strumento · Protesi meccaniche · Valvulopatie</div>
   <h1 class="headline">Protesi meccanica — target INR, procedure e INR fuori range</h1>
-  <p class="lede"><strong>Come si usa.</strong> Il passo 1 descrive la protesi e il paziente: ne esce il <strong>target INR</strong> con il suo range (Tab. 10). Il passo 2 dice che cosa fare davanti a una <strong>procedura</strong> — continuare il VKA, sospenderlo, con o senza bridging, con quale eparina. Il passo 3 gestisce <strong>INR alto, sanguinamento ed eventi embolici</strong>. <strong>Azzera</strong>, in alto, ricomincia.</p>
+  <p class="lede"><strong>Come si usa.</strong> Il passo 1 descrive la protesi e il paziente: ne esce il <strong>target INR</strong> con il suo range (Tab. 10). Il passo 2 dice che cosa fare davanti a una <strong>procedura</strong> — continuare il VKA, sospenderlo, con o senza bridging, con quale eparina. Il passo 3 gestisce <strong>INR alto, sanguinamento ed eventi embolici</strong>; con un'<strong>endocardite infettiva</strong> la sua casella porta la condotta della ESC 2023. <strong>Azzera</strong>, in alto, ricomincia.</p>
   <div class="meta-row">
     <span class="meta-chip"><strong>Fonte</strong> 2025 ESC/EACTS Guidelines for the management of valvular heart disease</span>
     <span class="meta-chip"><strong>Calcolo</strong> Tab. 10 p. 4693 · Rec. Table 14 p. 4693 · Rec. Table 15 e Tab. 11 p. 4694 · §14.3.1 pp. 4691–4693</span>
+    <span class="meta-chip"><strong>Endocardite</strong> ESC 2023, Rec. Table 22 p. 4009 · § 9.1 p. 3991 · § 12.11 p. 4009</span>
   </div>
 </header>
 
@@ -268,7 +269,7 @@ html.js.motore-ko #nomotore{display:block}
 </div>
 <div class="card" id="outProc"></div>
 
-<div class="stage"><span class="stage-n">3</span><span class="stage-t">INR fuori range, sanguinamento, embolia</span><span class="stage-w">§14.3.1.2, p. 4693 · Rec. Table 14</span></div>
+<div class="stage"><span class="stage-n">3</span><span class="stage-t">INR fuori range, sanguinamento, embolia</span><span class="stage-w">§14.3.1.2, p. 4693 · Rec. Table 14 · ESC 2023 endocardite, Rec. Table 22</span></div>
 <div class="card">
   <div class="row">
     <span class="fl">INR attuale</span>
@@ -280,13 +281,17 @@ html.js.motore-ko #nomotore{display:block}
     </span>
   </div>
   <label class="chk"><input type="checkbox" id="embolico"><span>Evento tromboembolico maggiore nonostante INR adeguato<small>INR in range documentato, TTR di solito &gt;60%</small></span></label>
+  <label class="chk"><input type="checkbox" id="ei"><span>Endocardite infettiva in corso o recente<small>ESC 2023 sull'endocardite: cambia la ripresa dopo un sanguinamento maggiore e la condotta dopo un'embolia. «Recente»: la fonte non dà un tempo</small></span></label>
+  <label class="chk hide" id="asaRiga"><input type="checkbox" id="asa"><span>ASA già in corso<small>con l'endocardite lo strumento non propone di iniziarla; se c'è già, lo dice e rimanda allo specialista</small></span></label>
 </div>
 <div class="card" id="outEvento"></div>
 <div class="card"><h3>Sempre</h3><div id="outSempre"></div></div>
 <div class="card"><h3>Limiti</h3><ul class="limiti" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Praz F, Borger MA, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. <em>Eur Heart J</em> 2025;46:4635–4736 — target INR (Tab. 10 con le note a–c, p. 4693), raccomandazioni sulla terapia antitrombotica della MHV (Rec. Table 14, p. 4693), chirurgia non cardiaca e procedure (Rec. Table 15 con le note c–e e Tab. 11, p. 4694), terapia postoperatoria, prevenzione e gestione del sanguinamento (§14.3.1, pp. 4691–4693). Ogni numero mostrato porta la pagina.<br><br>
+  <strong>Fonte.</strong> Praz F, Borger MA, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. <em>Eur Heart J</em> 2025;46:4635–4736 — target INR (Tab. 10 con le note a–c, p. 4693), raccomandazioni sulla terapia antitrombotica della MHV (Rec. Table 14, p. 4693), chirurgia non cardiaca e procedure (Rec. Table 15 con le note c–e e Tab. 11, p. 4694), terapia postoperatoria, prevenzione e gestione del sanguinamento (§14.3.1, pp. 4691–4693). Ogni numero mostrato porta la pagina.<br>
+  <strong>Endocardite.</strong> Delgado V, Ajmone Marsan N, de Waha S, et al. 2023 ESC Guidelines for the management of endocarditis. <em>Eur Heart J</em> 2023;44:3948–4042, doi:10.1093/eurheartj/ehad193 — antitrombotici e trombolisi contro l'embolia, anticoagulante con un'indicazione preesistente (§ 9.1, p. 3991), antitrombotici nell'endocardite (§ 12.11 e Rec. Table 22, p. 4009). Il percorso completo è nella scheda 13, endocardite.<br>
+  <strong>Rene dell'eparina non frazionata.</strong> Accanto alla Tab. 11 (p. 4694), la scheda tecnica di eparina sodica, § 4.2–4.4 (AIFA, revisione 23/02/2024), letta il 03/10/2026 come nel prontuario della scheda 10, fibrillazione atriale.<br><br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Le dosi di eparina, vitamina K endovena, concentrato di complesso protrombinico oltre alla dose d'inizio e PPI non sono pubblicate nella linea guida: lo strumento non le inventa. Non salva i dati e non li invia in rete.
 </div>
 
@@ -322,7 +327,48 @@ html.js.motore-ko #nomotore{display:block}
      PCC a 4 fattori preferito al plasma, dose d'inizio ridotta 12,5 invece di
      25 UI/kg nelle MHV piu' trombogeniche (da considerare), vitamina K ev ~4 h
      prima dell'os; PPI -40% sanguinamento GI alto; anti-Xa in obesita' grave
-     e sottopeso; NCS urgente: PCC per correggere l'INR. */
+     e sottopeso; NCS urgente: PCC per correggere l'INR.
+     2023 ESC Guidelines for the management of endocarditis (decisione del
+     medico del 10/10/2026), letta sulla pagina — vale solo con la casella:
+     Rec. Table 22, p. 4009: sanguinamento maggiore, emorragia intracranica
+       compresa -> interrompere antiaggregante e anticoagulante I C; emorragia
+       intracranica con valvola meccanica -> eparina non frazionata appena
+       possibile dopo la discussione multidisciplinare IIa C; senza ictus, con
+       chirurgia probabile (es. S. aureus) -> OAC sostituito da UFH sotto
+       stretto monitoraggio IIa C; trombolisi III C.
+     § 9.1, p. 3991: antitrombotici e trombolitici non giovano contro
+       l'embolia; con un'indicazione preesistente l'anticoagulante si continua
+       nell'EI sinistra (testo, senza classe); eparina preferita con
+       sanguinamento cerebrale o chirurgia precoce; la chirurgia precoce nei
+       pazienti ad alto rischio previene l'embolia.
+     § 12.11, p. 4009: l'EI da sola non e' un'indicazione; nessun dato per
+       iniziare antitrombotici contro l'ictus; prove basse, Endocarditis Team.
+     Sul bersaglio, sull'INR alto senza sanguinamento e sulla correzione
+     dell'INR la ESC 2023 tace.
+     Decisioni del medico del 23-24/10/2026: dopo l'embolia «se l'embolo e'
+       settico»; sul bersaglio la ESC 2023 non dice niente, e non alzarlo per
+       un embolo settico e' una lettura dello strumento; per l'ASA nessun dato
+       (§ 12.11, p. 4009); un embolo non settico (un trombo sulla protesi)
+       resta al passo della ESC/EACTS 2025. «Recente» non ha un tempo nella
+       fonte.
+     Decisioni del medico del 24/10/2026 (D18, D19):
+     - D18, rene dell'eparina non frazionata: e' l'eparina del rene grave,
+       quella che la Tab. 11, p. 4694, usa nella CKD IV-V (come il Tool EP);
+       accanto, la scheda tecnica di eparina sodica § 4.2-4.4 (AIFA, revisione
+       23/02/2024, letta il 03/10/2026 per il prontuario della scheda 10):
+       nessun aggiustamento della dose, «patologie renali gravi» fra le
+       controindicazioni senza soglia, potassio da controllare nella malattia
+       renale cronica. La soglia di «grave» resta DA VERIFICARE.
+     - D19, endocardite ed embolo non settico: della riga IIa C della Rec.
+       Table 14 resta solo l'aumento del target di 0,5; l'ASA non si propone
+       (nessun dato per iniziarla, § 12.11, p. 4009; e il rischio di emorragia
+       cerebrale: complicanze cerebrovascolari frequenti, § 9.1, p. 3991).
+     - D26, con l'endocardite l'ASA non si propone di iniziarla in nessun
+       punto: anche la Tab. 10 nota b (rischio trombotico molto alto) e la
+       Rec. Table 14 IIa B (aterosclerosi sintomatica), con la stessa ragione
+       della D19. Se e' gia' in corso (casella «ASA gia' in corso», solo con
+       l'endocardite) lo strumento lo dice e rimanda allo specialista
+       (Endocarditis Team, § 12.11, p. 4009). A casella spenta niente cambia. */
   var T = {
     A: { no:{ t:3, r:"2,5–3,5" }, si:{ t:3.5, r:"3–4" } },
     B: { no:{ t:2.5, r:"2–3" }, si:{ t:3, r:"2,5–3,5" }, emo:{ t:2, r:"1,5–2,5" } }
@@ -376,18 +422,85 @@ html.js.motore-ko #nomotore{display:block}
   function passo(i, t) { return '<div class="passo"><span class="ico">' + i + '</span><span class="tx">' + t + "</span></div>"; }
   function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
   var ESC = "ESC/EACTS 2025, ";
+  var EI = "ESC 2023 endocardite, ";
 
   function S() {
     return {
       tipo:radio("tipo"), pos:radio("pos"), ipercoag:ck("ipercoag"), lvef35:ck("lvef35"), fams:ck("fams"), evento:ck("evento"),
       emorragico:ck("emorragico"), trombmolto:ck("trombmolto"), atero:ck("atero"),
       proc:radio("proc"), ckd:ck("ckd"), pesoestremo:ck("pesoestremo"),
-      inr:num("inr"), sang:radio("sang"), embolico:ck("embolico")
+      inr:num("inr"), sang:radio("sang"), embolico:ck("embolico"), ei:ck("ei"), asa:ck("ei") && ck("asa")
     };
+  }
+
+  /* ASA con l'endocardite (D19 e D26, decisioni del medico del 24/10/2026):
+     non si propone di iniziarla in nessun punto — embolo non settico, rischio
+     trombotico molto alto (Tab. 10 nota b), aterosclerosi sintomatica (Rec.
+     Table 14, IIa B). La ragione: nessun dato per iniziarla (§ 12.11,
+     p. 4009) e il rischio di emorragia cerebrale (§ 9.1, p. 3991). Se e' gia'
+     in corso (casella visibile solo con l'endocardite) lo strumento lo dice e
+     rimanda allo specialista: la ESC 2023 chiede di discutere gli
+     antitrombotici nell'Endocarditis Team (§ 12.11, p. 4009). */
+  function noAsa() {
+    return "nessun dato per iniziarla" + pgs(EI + "§ 12.11, p. 4009") + ", e il rischio di un'emorragia cerebrale, fra le complicanze cerebrovascolari frequenti dell'endocardite" + pgs(EI + "§ 9.1, p. 3991") + " (decisione del medico, 24/10/2026)";
+  }
+  function asaGia() {
+    return "con l'endocardite lo strumento non propone né di continuarla né di sospenderla: lo segnala, e <b>decide lo specialista</b>, nell'Endocarditis Team" + pgs(EI + "§ 12.11, p. 4009");
+  }
+
+  /* Endocardite infettiva (ESC 2023): i passi che cambiano. Il tool non chiede
+     se il sanguinamento e' intracranico ne' se la chirurgia e' probabile: i
+     rami si mostrano uno accanto all'altro, ciascuno con la sua condizione. */
+  /* Rene dell'eparina non frazionata (regola 5 del progetto; D18, decisione
+     del medico del 24/10/2026), come nel Tool EP: e' l'eparina che la fonte
+     sceglie con il rene grave, e accanto la scheda tecnica, che lo dice in
+     un altro modo. */
+  var STU = "scheda tecnica di eparina sodica, § 4.2–4.4, AIFA, revisione 23/02/2024";
+  function schedaUFH() {
+    return "la scheda tecnica dell'eparina sodica non dà un aggiustamento della dose, ma mette fra le controindicazioni le «patologie renali gravi», senza una soglia, e chiede di controllare il potassio nella malattia renale cronica" + pgs(STU) + " — DA VERIFICARE la soglia di «grave»";
+  }
+  function reneUFH() {
+    return "rene: è l'eparina del rene grave, quella che la ESC/EACTS 2025 usa nella CKD stadio IV–V" + pgs(ESC + "Tab. 11, p. 4694") + "; accanto, " + schedaUFH();
+  }
+  function eiSanguinamento() {
+    var h = nota("stop", "<b>Endocardite · ESC 2023.</b> La ripresa non è sempre quella della ESC/EACTS 2025: dipende da dove si sanguina e dalla chirurgia.");
+    h += passo("4", "<b>Emorragia intracranica</b>: <b>non l'AVK</b>. Si riparte con l'<b>eparina non frazionata</b> appena possibile, dopo la discussione multidisciplinare " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ". Dose dell'eparina: non pubblicata — DA VERIFICARE; " + reneUFH() + ".");
+    h += passo("5", "<b>Sanguinamento non intracranico, senza ictus, con chirurgia probabile</b> (per esempio endocardite da <i>S. aureus</i>): al posto dell'AVK l'<b>eparina non frazionata</b>, sotto stretto monitoraggio " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ". Dose e rene come al passo 4.");
+    h += passo("6", "<b>Sanguinamento non intracranico, senza chirurgia probabile</b>: quando riprendere, la ESC 2023 non lo dice. Nell'endocardite sinistra l'anticoagulante che ha un'indicazione preesistente si continua, se non ci sono altre controindicazioni" + pgs(EI + "§ 9.1, p. 3991, testo senza classe") + ": l'AVK torna quando il sanguinamento è sotto controllo" + pgs(ESC + "p. 4693") + ".");
+    h += nota("info", "Sulla correzione dell'INR — concentrato di complesso protrombinico, vitamina K — la ESC 2023 tace: i passi 1–3 restano quelli della ESC/EACTS 2025.");
+    return h;
+  }
+  /* Embolia con l'endocardite (decisione del medico, 24/10/2026): «se l'embolo
+     e' settico». Sul bersaglio la ESC 2023 non dice niente: non alzarlo per un
+     embolo settico e' una lettura dello strumento. Per l'ASA nessun dato
+     (§ 12.11). Un embolo non settico (D19): della riga della ESC/EACTS 2025
+     solo l'aumento del target; l'ASA non si propone. */
+  function eiEmbolia(s, tg) {
+    var nuovo = tg.t !== null ? " — qui da " + nf(tg.t) + " (" + tg.r + ") a <b>" + nf(tg.t + 0.5) + " (" + spostaRange(tg.r) + ")</b>" : "";
+    var h = nota("stop", "<b>Endocardite · ESC 2023: se l'embolo è settico</b>, contro l'embolia antitrombotici e trombolitici non giovano" + pgs(EI + "§ 9.1, p. 3991") + ", e nessun dato sostiene di iniziarne per curare o prevenire l'ictus" + pgs(EI + "§ 12.11, p. 4009") + ". Il passo della ESC/EACTS 2025 per l'embolia con INR adeguato è scritto fuori dall'endocardite.");
+    h += passo("·", "<b>Bersaglio</b>: se alzarlo, la ESC 2023 non lo dice. Non alzarlo per un embolo settico è una <b>lettura dello strumento</b>: resta quello della Tab. 10" + (tg.t !== null ? ", <b>" + nf(tg.t) + " (" + tg.r + ")</b>" : "") + pgs(ESC + "Tab. 10, p. 4693") + ".");
+    h += passo("·", "<b>ASA</b>: nessun dato per aggiungerlo — nessun dato sostiene di iniziare antitrombotici per curare o prevenire l'ictus nell'endocardite" + pgs(EI + "§ 12.11, p. 4009") + ".");
+    h += passo("·", "<b>Trombolisi: no</b> " + corPill("III", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".");
+    h += passo("·", "Il VKA della protesi ha un'indicazione preesistente: nell'endocardite sinistra si continua, se non ci sono altre controindicazioni" + pgs(EI + "§ 9.1, p. 3991, testo senza classe") + "; con un sanguinamento cerebrale o un'indicazione alla chirurgia precoce si preferisce l'<b>eparina</b>" + pgs(EI + "§ 9.1, p. 3991") + ".");
+    h += passo("·", "A prevenire un nuovo embolo è la <b>chirurgia precoce</b> nei pazienti ad alto rischio" + pgs(EI + "§ 9.1, p. 3991") + ": indicazioni e tempi nella scheda 13, endocardite.");
+    h += nota("info", "<b>Se l'embolo non è settico</b> — per esempio un trombo sulla protesi —, la ESC 2023 non ne parla. Della riga della ESC/EACTS 2025 per l'embolia con INR adeguato " + corPill("IIa", "C") + pgs(ESC + "Rec. Table 14, p. 4693") + " resta solo <b>aumentare il target e il range di 0,5</b>" + nuovo + pgs(ESC + "p. 4691") + ". <b>L'ASA</b>, che quella riga dà in alternativa, <b>con l'endocardite non si propone</b>: " + noAsa() + ".");
+    return h;
+  }
+  function eiSempre(s) {
+    var t = "<b>Endocardite · ESC 2023.</b> Da sola non è un'indicazione ad antitrombotici o anticoagulanti" + pgs(EI + "§ 12.11, p. 4009") + ".";
+    if (s.sang !== "maggiore") t += " Senza ictus, se la chirurgia è probabile (per esempio endocardite da <i>S. aureus</i>), l'AVK lascia il posto all'<b>eparina non frazionata</b>, sotto stretto monitoraggio " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + " (dose non pubblicata — DA VERIFICARE; " + reneUFH() + "); con un sanguinamento maggiore, emorragia intracranica compresa, si interrompe " + corPill("I", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".";
+    if (!s.embolico) t += " Trombolisi: no " + corPill("III", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".";
+    if (s.asa) t += " <b>ASA già in corso</b>: " + asaGia() + ".";
+    else if (!s.embolico) t += " Con l'endocardite lo strumento non propone in nessun punto di iniziare l'<b>ASA</b>: " + noAsa() + ".";
+    t += " Sul bersaglio INR e sull'INR alto senza sanguinamento la ESC 2023 tace: valgono i passi 1 e 3 della ESC/EACTS 2025. Prove di livello basso: si decide nell'Endocarditis Team" + pgs(EI + "§ 12.11, p. 4009") + ". Il percorso completo è nella scheda 13, endocardite.";
+    return nota("info", t);
   }
 
   function disegna() {
     var s = S(), tg = target(s), pr = procedura(s);
+    /* «ASA gia' in corso» si vede solo con l'endocardite (D26); spenta, si toglie */
+    el("asaRiga").className = "chk" + (s.ei ? "" : " hide");
+    if (!s.ei) el("asa").checked = false;
 
     /* 1 · target */
     var h = "";
@@ -397,8 +510,14 @@ html.js.motore-ko #nomotore{display:block}
       h += nota("info", "Riga della Tab. 10: " + desc + ", " + (tg.f ? "<b>con</b> fattori protrombotici" : "senza fattori protrombotici") + pgs(ESC + "Tab. 10, p. 4693") + ".");
       if (tg.emo) h += nota("", "Alto rischio emorragico: il target può essere mantenuto più basso, <b>2 (1,5–2,5)</b> — vale per la bileaflet aortica senza fattori protrombotici" + pgs(ESC + "Tab. 10 nota c, p. 4693") + ".");
       else if (s.emorragico) h += nota("", "Alto rischio emorragico: la Tab. 10 dà un target più basso <b>solo</b> per la bileaflet aortica senza fattori protrombotici; per questa protesi non c'è una riga ridotta" + pgs(ESC + "Tab. 10, p. 4693") + ".");
-      if (tg.f && tg.riga === "A" && s.trombmolto) h += nota("", "Rischio trombotico molto alto: in alternativa al target 3,5 (3–4) si può aggiungere <b>ASA a basse dosi</b>" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ".");
-      if (s.atero) h += nota("info", "Aterosclerosi sintomatica: aggiungere <b>ASA 75–100 mg/die</b> al VKA, pesando il rischio emorragico " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ".");
+      if (tg.f && tg.riga === "A" && s.trombmolto) {
+        if (s.ei) h += nota("", "Rischio trombotico molto alto: fuori dall'endocardite la Tab. 10 dà, in alternativa al target 3,5 (3–4), l'ASA a basse dosi" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ". <b>Con l'endocardite l'ASA non si propone di iniziarla</b>: " + noAsa() + "; resta il target qui sopra." + (s.asa ? " L'ASA è già in corso (passo 3): " + asaGia() + "." : ""));
+        else h += nota("", "Rischio trombotico molto alto: in alternativa al target 3,5 (3–4) si può aggiungere <b>ASA a basse dosi</b>" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ".");
+      }
+      if (s.atero && s.asa) h += nota("", "Aterosclerosi sintomatica, con l'<b>ASA già in corso</b> (passo 3): " + asaGia() + ". Fuori dall'endocardite la ESC/EACTS 2025 aggiunge ASA 75–100 mg/die al VKA " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ".");
+      else if (s.atero && s.ei) h += nota("", "Aterosclerosi sintomatica: fuori dall'endocardite la ESC/EACTS 2025 aggiunge ASA 75–100 mg/die al VKA, pesando il rischio emorragico " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ". <b>Con l'endocardite l'ASA non si propone di iniziarla</b>: " + noAsa() + ". Se la prende già, va spuntata «ASA già in corso» al passo 3.");
+      else if (s.atero) h += nota("info", "Aterosclerosi sintomatica: aggiungere <b>ASA 75–100 mg/die</b> al VKA, pesando il rischio emorragico " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ".");
+      if (s.ei && s.evento) h += nota("", "<b>Endocardite</b> (casella al passo 3): la Tab. 10 conta gli eventi <b>trombotici</b>, e il target qui sopra conta l'evento segnato. Se l'evento è un'embolia dell'endocardite e l'embolo è settico, contro quell'embolia gli antitrombotici non giovano" + pgs(EI + "§ 9.1, p. 3991") + "; se alzare il target per un embolo settico la ESC 2023 non lo dice, e non alzarlo è una lettura dello strumento: in quel caso l'evento non si segna qui.");
       h += nota("info", "Dopo l'impianto: bridging con <b>UFH o LMWH</b> e VKA <b>entro 24 h</b>, o appena sicuro " + corPill("I", "B") + "; l'eparina si sospende con l'INR in range per <b>2 giorni consecutivi</b>" + pgs(ESC + "pp. 4691, 4693") + ". Autocontrollo e autogestione dell'INR nei pazienti addestrati " + corPill("I", "A") + ", educazione del paziente " + corPill("I", "A") + pgs(ESC + "Rec. Table 14, p. 4693") + ".");
     } else {
       h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + tg.perche + "</span></div>";
@@ -427,17 +546,19 @@ html.js.motore-ko #nomotore{display:block}
       hp += '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + pr.perche + "</span></div>";
     }
     if (pr.esito && s.pesoestremo && (pr.esito === "bridging" || pr.esito === "urgente")) hp += nota("info", "Obesità grave o sottopeso: può essere utile dosare l'<b>anti-Xa al picco e a valle</b> per regolare l'LMWH" + pgs(ESC + "p. 4693") + ".");
-    if (pr.esito && s.ckd) hp += nota("", "<b>Rene:</b> nella CKD stadio IV–V il bridging si fa con <b>UFH</b>" + pgs(ESC + "Tab. 11, p. 4694") + ". Altri aggiustamenti per eGFR non sono riportati nella fonte — DA VERIFICARE.");
+    if (pr.esito && s.ckd) hp += nota("", "<b>Rene:</b> nella CKD stadio IV–V il bridging si fa con <b>UFH</b>, l'eparina del rene grave" + pgs(ESC + "Tab. 11, p. 4694") + ". Accanto, " + schedaUFH() + ". Altri aggiustamenti per eGFR non sono riportati nella fonte — DA VERIFICARE.");
+    if (s.ei && (pr.esito === "bridging" || pr.esito === "senzabridging" || pr.esito === "urgente")) hp += nota("info", "<b>Endocardite</b> (casella al passo 3): questo passo è scritto per la chirurgia non cardiaca e le procedure. Se l'intervento è la chirurgia dell'endocardite e non c'è stato un ictus, la ESC 2023 sostituisce l'AVK con l'<b>eparina non frazionata</b>, sotto stretto monitoraggio " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".");
     el("outProc").innerHTML = hp;
 
     /* 3 · eventi */
     var he = "", a = inrAlto(s);
     if (s.sang === "maggiore") {
       he += '<div class="esito">' + chip("k4", "sanguinamento maggiore") + "</div>";
-      he += passo("1", "Sospendere il VKA; reversal con <b>concentrato di complesso protrombinico a 4 fattori</b>, preferito al plasma fresco congelato" + pgs(ESC + "p. 4693"));
+      he += passo("1", "Sospendere il VKA; reversal con <b>concentrato di complesso protrombinico a 4 fattori</b>, preferito al plasma fresco congelato" + pgs(ESC + "p. 4693") + (s.ei ? ". Con l'endocardite si interrompono anticoagulante e antiaggreganti, emorragia intracranica compresa " + corPill("I", "C") + pgs(EI + "Rec. Table 22, p. 4009") + "." : ""));
       he += passo("2", "Nelle protesi più trombogeniche si può considerare una dose d'inizio ridotta: <b>12,5 invece di 25 UI/kg</b>" + pgs(ESC + "p. 4693") + ". La fonte non elenca quali protesi siano «più trombogeniche».");
       he += passo("3", "Insieme, <b>vitamina K1</b>: per via ev corregge l'INR circa <b>4 ore prima</b> che per os, senza differenze a 24 h" + pgs(ESC + "p. 4693") + ". Dose della vitamina K ev: non pubblicata — DA VERIFICARE.");
-      he += passo("4", "Riprendere il VKA <b>appena il sanguinamento è controllato</b>" + pgs(ESC + "p. 4693") + ".");
+      if (s.ei) he += eiSanguinamento();
+      else he += passo("4", "Riprendere il VKA <b>appena il sanguinamento è controllato</b>" + pgs(ESC + "p. 4693") + ".");
     } else if (a === "vitk") {
       he += '<div class="esito">' + chip("k3", "INR " + nf(s.inr)) + "</div>";
       he += nota("", "INR &gt;10 senza sanguinamento: <b>vitamina K1 per os 2,0–3,0 mg</b>, evitando l'ipercorrezione" + pgs(ESC + "p. 4693") + ".");
@@ -447,11 +568,13 @@ html.js.motore-ko #nomotore{display:block}
     } else if (s.inr !== null) {
       he += '<div class="esito">' + chip("k0", "INR " + nf(s.inr)) + '<span class="muted">' + (tg.t !== null ? confronto(s.inr, tg) : "confronto col target: servono tipo e posizione") + "</span></div>";
     }
-    if (s.embolico) {
+    if (s.embolico && s.ei) he += eiEmbolia(s, tg);
+    else if (s.embolico) {
       var nuovo = tg.t !== null ? " — qui da " + nf(tg.t) + " (" + tg.r + ") a <b>" + nf(tg.t + 0.5) + " (" + spostaRange(tg.r) + ")</b>" : "";
       he += nota("", "Evento tromboembolico maggiore con INR adeguato: <b>aumentare il target e il range di 0,5</b>" + nuovo + ", oppure <b>aggiungere ASA 75–100 mg/die</b> " + corPill("IIa", "C") + pgs(ESC + "Rec. Table 14, p. 4693; p. 4691") + ".");
     }
     if (!he) he = '<div class="esito">' + chip("kx", "—") + '<span class="muted">nessun evento indicato</span></div>';
+    if (s.ei) he += eiSempre(s);
     el("outEvento").innerHTML = he;
 
     el("outSempre").innerHTML =
@@ -463,6 +586,7 @@ html.js.motore-ko #nomotore{display:block}
     lim.push("Le procedure a basso rischio emorragico sono elencate nella Tab. S6 del supplementare, che non è fra le fonti; qui c'è l'elenco della nota c della Rec. Table 15.");
     lim.push("Il <b>rene</b>: la fonte dà solo l'UFH nella CKD IV–V per il bridging.");
     lim.push("Più protesi in posizioni diverse: vale il target della protesi con la riga più alta; lo strumento ne considera una.");
+    if (s.ei) lim.push("Endocardite (ESC 2023): lo strumento non chiede se il sanguinamento è intracranico, se c'è stato un ictus né se la chirurgia è probabile, e mostra i rami uno accanto all'altro; la dose dell'eparina non frazionata non è nella fonte. Le righe della Rec. Table 22 sono di livello C. Se un embolo è settico lo stabilisce chi compila: lo strumento non lo chiede. «In corso o recente»: per «recente» la fonte non dà un tempo. L'ASA, con l'endocardite, non si propone di iniziarla in nessun punto (decisione del medico, 24/10/2026); se è già in corso lo strumento non decide se continuarla.");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
 
     function bar(id, k, t) { var b = el(id); b.className = "cat " + k; b.innerHTML = t; }
