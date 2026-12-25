@@ -240,7 +240,7 @@ html.js.motore-ko #nomotore{display:block}
 <header class="hero">
   <div class="kicker">Strumento · Protesi meccaniche · Valvulopatie</div>
   <h1 class="headline">Protesi meccanica — target INR, procedure e INR fuori range</h1>
-  <p class="lede"><strong>Come si usa.</strong> Il passo 1 descrive la protesi e il paziente: ne esce il <strong>target INR</strong> con il suo range (Tab. 10). Il passo 2 dice che cosa fare davanti a una <strong>procedura</strong> — continuare il VKA, sospenderlo, con o senza bridging, con quale eparina. Il passo 3 gestisce <strong>INR alto, sanguinamento ed eventi embolici</strong>; con un'<strong>endocardite infettiva</strong> la sua casella porta la condotta della ESC 2023. <strong>Azzera</strong>, in alto, ricomincia.</p>
+  <p class="lede"><strong>Come si usa.</strong> Il passo 1 descrive la protesi e il paziente: ne esce il <strong>target INR</strong> con il suo range (Tab. 10), <strong>quando c'è la risposta sui fattori protrombotici</strong>: una casella vuota non vale «assente». Il passo 2 dice che cosa fare davanti a una <strong>procedura</strong> — continuare il VKA, sospenderlo, con o senza bridging, con quale eparina. Il passo 3 gestisce <strong>INR alto, sanguinamento ed eventi embolici</strong>; con un'<strong>endocardite infettiva</strong> la sua casella porta la condotta della ESC 2023. <strong>Azzera</strong>, in alto, ricomincia.</p>
   <div class="meta-row">
     <span class="meta-chip"><strong>Fonte</strong> 2025 ESC/EACTS Guidelines for the management of valvular heart disease</span>
     <span class="meta-chip"><strong>Calcolo</strong> Tab. 10 p. 4693 · Rec. Table 14 p. 4693 · Rec. Table 15 e Tab. 11 p. 4694 · §14.3.1 pp. 4691–4693</span>
@@ -279,6 +279,7 @@ html.js.motore-ko #nomotore{display:block}
     <label class="chk"><input type="checkbox" id="fams"><span>FA con stenosi mitralica significativa</span></label>
     <label class="chk"><input type="checkbox" id="evento"><span>Evento trombotico maggiore negli ultimi 12 mesi<small>ictus cardioembolico, TVP, embolia polmonare</small></span></label>
   </div>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="fNo"><span><b>Li ho cercati: nessuno di questi quattro</b><small>il target si assegna solo se spunti un fattore oppure questa casella</small></span></label>
   <h3 style="margin-top:6px">Altro</h3>
   <div class="due">
     <label class="chk"><input type="checkbox" id="emorragico"><span>Alto rischio emorragico</span></label>
@@ -412,7 +413,10 @@ html.js.motore-ko #nomotore{display:block}
   };
 
   /* ═══ FUNZIONI PURE ═══════════════════════════════════════════════════ */
-  function fattori(s) { return s.ipercoag || s.lvef35 || s.fams || s.evento; }
+  /* true: almeno un fattore; false: cercati, nessuno; null: nessuna risposta.
+     Una casella vuota non vale «assente» (regola del medico): la Tab. 10 ha due
+     righe, con e senza fattori, e senza la risposta non se ne sceglie una. */
+  function fattori(s) { return (s.ipercoag || s.lvef35 || s.fams || s.evento) ? true : (s.fNo ? false : null); }
   function riga(s) {
     if (s.tipo === "" || s.pos === "") return null;
     return (s.tipo === "bileaflet" && s.pos === "aortica") ? "B" : "A";
@@ -421,16 +425,20 @@ html.js.motore-ko #nomotore{display:block}
     var r = riga(s);
     if (!r) return { t:null, perche:"servono tipo e posizione della protesi" };
     var f = fattori(s);
+    if (f === null) return { t:null, riga:r, f:null, manca:true, perche:"manca la risposta sui fattori protrombotici" };
     if (r === "B" && !f && s.emorragico) return { t:T.B.emo.t, r:T.B.emo.r, riga:r, f:f, emo:true };
     var v = T[r][f ? "si" : "no"];
     return { t:v.t, r:v.r, riga:r, f:f };
   }
-  function rischioTE(s) { return s.pos === "mitralica" || s.pos === "tricuspidalica" || s.tipo === "vecchia" || fattori(s); }
+  /* protesi mitralica, tricuspidalica o di vecchia generazione: il rischio c'e' comunque;
+     nell'aortica di nuova generazione dipende dai fattori, e senza risposta resta null */
+  function rischioTE(s) { return s.pos === "mitralica" || s.pos === "tricuspidalica" || s.tipo === "vecchia" ? true : fattori(s); }
   function procedura(s) {
     if (s.proc === "") return { esito:null, perche:"nessuna procedura indicata" };
     if (riga(s) === null) return { esito:null, perche:"servono tipo e posizione della protesi" };
     if (s.proc === "minore") return { esito:"continua", c:"I", l:"A" };
     if (s.proc === "urgente") return { esito:"urgente" };
+    if (rischioTE(s) === null) return { esito:"incerto" };
     return rischioTE(s) ? { esito:"bridging", c:"IIa", l:"B" } : { esito:"senzabridging", c:"IIb", l:"B" };
   }
   function eparina(s) { return s.ckd ? "UFH" : "LMWH (UFH se CKD IV–V)"; }
@@ -458,13 +466,14 @@ html.js.motore-ko #nomotore{display:block}
   function nota(g, t) { return '<div class="nota ' + (g || "") + '">' + t + "</div>"; }
   function passo(i, t) { return '<div class="passo"><span class="ico">' + i + '</span><span class="tx">' + t + "</span></div>"; }
   function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
+  var SPAZIO = "<div style=\"height:12px\"></div>";
   var ESC = "ESC/EACTS 2025, ";
   var EI = "ESC 2023 endocardite, ";
   var NCS = "ESC 2022 chirurgia non cardiaca, ";
 
   function S() {
     return {
-      tipo:radio("tipo"), pos:radio("pos"), ipercoag:ck("ipercoag"), lvef35:ck("lvef35"), fams:ck("fams"), evento:ck("evento"),
+      tipo:radio("tipo"), pos:radio("pos"), ipercoag:ck("ipercoag"), lvef35:ck("lvef35"), fams:ck("fams"), evento:ck("evento"), fNo:ck("fNo"),
       emorragico:ck("emorragico"), trombmolto:ck("trombmolto"), atero:ck("atero"),
       proc:radio("proc"), ckd:ck("ckd"), pesoestremo:ck("pesoestremo"),
       inr:num("inr"), sang:radio("sang"), embolico:ck("embolico"), ei:ck("ei"), asa:ck("ei") && ck("asa")
@@ -516,7 +525,7 @@ html.js.motore-ko #nomotore{display:block}
   function eiEmbolia(s, tg) {
     var nuovo = tg.t !== null ? " — qui da " + nf(tg.t) + " (" + tg.r + ") a <b>" + nf(tg.t + 0.5) + " (" + spostaRange(tg.r) + ")</b>" : "";
     var h = nota("stop", "<b>Endocardite · ESC 2023: se l'embolo è settico</b>, contro l'embolia antitrombotici e trombolitici non giovano" + pgs(EI + "§ 9.1, p. 3991") + ", e nessun dato sostiene di iniziarne per curare o prevenire l'ictus" + pgs(EI + "§ 12.11, p. 4009") + ". Il passo della ESC/EACTS 2025 per l'embolia con INR adeguato è scritto fuori dall'endocardite.");
-    h += passo("·", "<b>Bersaglio</b>: se alzarlo, la ESC 2023 non lo dice. Non alzarlo per un embolo settico è una <b>lettura dello strumento</b>: resta quello della Tab. 10" + (tg.t !== null ? ", <b>" + nf(tg.t) + " (" + tg.r + ")</b>" : "") + pgs(ESC + "Tab. 10, p. 4693") + ".");
+    h += passo("·", "<b>Bersaglio</b>: se alzarlo, la ESC 2023 non lo dice. Non alzarlo per un embolo settico è una <b>lettura dello strumento</b>: resta quello della Tab. 10" + (tg.t !== null ? ", <b>" + nf(tg.t) + " (" + tg.r + ")</b>" : tg.manca ? " (manca la risposta sui fattori, passo 1)" : "") + pgs(ESC + "Tab. 10, p. 4693") + ".");
     h += passo("·", "<b>ASA</b>: nessun dato per aggiungerlo — nessun dato sostiene di iniziare antitrombotici per curare o prevenire l'ictus nell'endocardite" + pgs(EI + "§ 12.11, p. 4009") + ".");
     h += passo("·", "<b>Trombolisi: no</b> " + corPill("III", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".");
     h += passo("·", "Il VKA della protesi ha un'indicazione preesistente: nell'endocardite sinistra si continua, se non ci sono altre controindicazioni" + pgs(EI + "§ 9.1, p. 3991, testo senza classe") + "; con un sanguinamento cerebrale o un'indicazione alla chirurgia precoce si preferisce l'<b>eparina</b>" + pgs(EI + "§ 9.1, p. 3991") + ".");
@@ -547,16 +556,34 @@ html.js.motore-ko #nomotore{display:block}
 
     /* 1 · target */
     var h = "";
-    if (tg.t !== null) {
+    /* un'embolia segnata al passo 3 puo' essere il quarto fattore: lo strumento non
+       conosce la data, quindi non cambia i valori e lo chiede (26/12/2026) */
+    var embFuori = tg.riga && s.embolico && !tg.f;
+    if (embFuori) h += nota("stop", "<b>Al passo 3 hai segnato un'embolia.</b> Se è degli ultimi 12 mesi è uno dei quattro fattori: <b>spuntala anche qui sopra</b>. Con quel fattore il target " + (tg.f === null ? "è" : "sale a") + " <b>" + nf(T[tg.riga].si.t) + " (" + T[tg.riga].si.r + ")</b>" + pgs(ESC + "Tab. 10 nota a, p. 4693") + "." + (s.ei ? " Con l'endocardite, un embolo settico <b>qui</b> non si segna: è una lettura dello strumento." : "")) + SPAZIO;
+    if (tg.manca) {
+      var due = T[tg.riga];
+      h += '<div class="esito">' + chip("k2", "target non ancora assegnato") + '<span class="muted">' + tg.perche + "</span></div>";
+      h += passo("·", "Nessuno dei quattro fattori: <b>" + nf(due.no.t) + " (" + due.no.r + ")</b>" + (tg.riga === "B" ? "; con un alto rischio emorragico può scendere a " + nf(due.emo.t) + " (" + due.emo.r + ")" + pgs(ESC + "Tab. 10 nota c, p. 4693") : "") + ".");
+      h += passo("·", "Almeno un fattore: <b>" + nf(due.si.t) + " (" + due.si.r + ")</b>" + pgs(ESC + "Tab. 10, p. 4693") + ".");
+      h += nota("", "Spunta i fattori che ci sono, oppure «li ho cercati: nessuno di questi quattro»: una casella vuota non vale «assente».");
+      if (tg.riga === "A" && s.emorragico) h += nota("", "Alto rischio emorragico: la Tab. 10 dà un target più basso <b>solo</b> per la bileaflet aortica senza fattori protrombotici; per questa protesi non c'è una riga ridotta" + pgs(ESC + "Tab. 10, p. 4693") + ".");
+      if (tg.riga === "A" && s.trombmolto) h += nota("", "Rischio trombotico molto alto: la Tab. 10 lo conta solo nella riga <b>con</b> almeno un fattore" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ". Prima serve la risposta qui sopra.");
+    } else if (tg.t !== null) {
       h += '<div class="esito"><span class="big">' + nf(tg.t) + " <small>(" + tg.r + ")</small></span>" + chip("k1", "VKA a vita") + corPill("I", "A") + "</div>";
       var desc = tg.riga === "B" ? "bileaflet o single-tilting di generazione attuale in posizione aortica" : (s.tipo === "vecchia" ? "ball-in-cage o tilting disc" : "protesi meccanica in posizione " + s.pos);
+      if (tg.f && s.fNo) h += nota("", "<b>Un fattore spuntato e «nessuno di questi quattro» insieme.</b> Lo strumento tiene il fattore: è la lettura più prudente contro la trombosi. Togli la spunta sbagliata.");
       h += nota("info", "Riga della Tab. 10: " + desc + ", " + (tg.f ? "<b>con</b> fattori protrombotici" : "senza fattori protrombotici") + pgs(ESC + "Tab. 10, p. 4693") + ".");
       if (tg.emo) h += nota("", "Alto rischio emorragico: il target può essere mantenuto più basso, <b>2 (1,5–2,5)</b> — vale per la bileaflet aortica senza fattori protrombotici" + pgs(ESC + "Tab. 10 nota c, p. 4693") + ".");
+      else if (s.emorragico && tg.riga === "B") h += nota("", "Alto rischio emorragico: il target più basso, 2 (1,5–2,5), vale solo <b>senza</b> fattori protrombotici. Qui ce n'è almeno uno, e il target resta quello qui sopra" + pgs(ESC + "Tab. 10 nota c, p. 4693") + ".");
       else if (s.emorragico) h += nota("", "Alto rischio emorragico: la Tab. 10 dà un target più basso <b>solo</b> per la bileaflet aortica senza fattori protrombotici; per questa protesi non c'è una riga ridotta" + pgs(ESC + "Tab. 10, p. 4693") + ".");
+      if (tg.riga === "B" && !tg.f && !s.emorragico) h += nota("info", "«Alto rischio emorragico» non è spuntato. Se c'è, il target può essere mantenuto più basso, 2 (1,5–2,5)" + pgs(ESC + "Tab. 10 nota c, p. 4693") + ".");
       if (tg.f && tg.riga === "A" && s.trombmolto) {
         if (s.ei) h += nota("", "Rischio trombotico molto alto: fuori dall'endocardite la Tab. 10 dà, in alternativa al target 3,5 (3–4), l'ASA a basse dosi" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ". <b>Con l'endocardite l'ASA non si propone di iniziarla</b>: " + noAsa() + "; resta il target qui sopra." + (s.asa ? " L'ASA è già in corso (passo 3): " + asaGia() + "." : ""));
         else h += nota("", "Rischio trombotico molto alto: in alternativa al target 3,5 (3–4) si può aggiungere <b>ASA a basse dosi</b>" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ".");
       }
+    }
+    if (tg.riga) {
+      if (s.trombmolto && (tg.riga === "B" || tg.f === false)) h += nota("", "Rischio trombotico molto alto: qui non cambia niente. La Tab. 10 lo considera solo per ball-in-cage, tilting disc, mitraliche e tricuspidaliche <b>con</b> almeno un fattore protrombotico" + pgs(ESC + "Tab. 10 nota b, p. 4693") + ".");
       if (s.atero && s.asa) h += nota("", "Aterosclerosi sintomatica, con l'<b>ASA già in corso</b> (passo 3): " + asaGia() + ". Fuori dall'endocardite la ESC/EACTS 2025 aggiunge ASA 75–100 mg/die al VKA " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ".");
       else if (s.atero && s.ei) h += nota("", "Aterosclerosi sintomatica: fuori dall'endocardite la ESC/EACTS 2025 aggiunge ASA 75–100 mg/die al VKA, pesando il rischio emorragico " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ". <b>Con l'endocardite l'ASA non si propone di iniziarla</b>: " + noAsa() + ". Se la prende già, va spuntata «ASA già in corso» al passo 3.");
       else if (s.atero) h += nota("info", "Aterosclerosi sintomatica: aggiungere <b>ASA 75–100 mg/die</b> al VKA, pesando il rischio emorragico " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 14, p. 4693") + ".");
@@ -569,6 +596,7 @@ html.js.motore-ko #nomotore{display:block}
 
     /* 2 · procedura */
     var hp = "";
+    if (embFuori && !rischioTE(s) && (pr.esito === "senzabridging" || pr.esito === "incerto" || pr.esito === "urgente")) hp += nota("stop", "<b>Al passo 3 hai segnato un'embolia.</b> Se è degli ultimi 12 mesi, spuntala al passo 1: con quel fattore" + (pr.esito === "urgente" ? ", dopo l'intervento," : "") + " si va <b>con bridging</b>" + (pr.esito === "urgente" ? pgs(ESC + "Tab. 11, p. 4694") : " " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 15 nota e, p. 4694")) + "." + (s.ei ? " Un embolo settico al passo 1 non si segna: è una lettura dello strumento." : "")) + SPAZIO;
     if (pr.esito === "continua") {
       hp += '<div class="esito">' + chip("k0", "continuare il VKA") + corPill("I", "A") + "</div>";
       hp += nota("ok", "Procedura minore o minimamente invasiva a sanguinamento nullo o minimo — cute, cataratta, igiene ed estrazioni dentarie, impianto di PM, cateterismo diagnostico, endoscopie a basso rischio: <b>il VKA non si sospende</b>" + pgs(ESC + "Rec. Table 15, p. 4694") + ". Antifibrinolitici o emostatici topici se servono" + pgs(ESC + "Tab. 11, p. 4694") + ".");
@@ -584,15 +612,23 @@ html.js.motore-ko #nomotore{display:block}
       hp += passo("1", "Aortica di nuova generazione senza altri fattori: sospendere il VKA <b>3–4 giorni</b> prima, INR <b>&lt;1,5</b> il giorno dell'intervento, riprenderlo <b>entro 24 h</b>, <b>senza bridging</b> — per ridurre il sanguinamento senza aumentare la trombosi" + pgs(ESC + "Rec. Table 15, Tab. 11, p. 4694; p. 4695"));
       hp += nota("info", giorniMolecola() + " Con la valvola meccanica teniamo il più lungo (scelta nostra, prudente): warfarin <b>5</b>, fenprocumone <b>7</b>, acenocumarolo <b>4</b>. Nell'aortica di nuova generazione senza altri fattori la ESC/EACTS 2025 ammette 3–4 giorni (IIb B). In ogni caso conta l'<b>INR &lt;1,5</b> il giorno dell'intervento.");
       hp += nota("info", "Se non si può somministrare l'OAC dopo l'intervento, il bridging torna in discussione" + pgs(ESC + "Tab. 11, p. 4694") + ".");
+    } else if (pr.esito === "incerto") {
+      hp += '<div class="esito">' + chip("k2", "sospendere; bridging da decidere") + '<span class="muted">manca la risposta sui fattori protrombotici (passo 1)</span></div>';
+      hp += passo("·", "In tutti e due i casi: sospendere il VKA <b>almeno 4 giorni</b> prima, INR <b>&lt;1,5</b> il giorno dell'intervento, riprenderlo <b>entro 24 h</b> o appena sicuro " + corPill("I", "B") + pgs(ESC + "Rec. Table 15, p. 4694") + ".");
+      hp += nota("info", giorniMolecola() + " Con la valvola meccanica teniamo il più lungo (scelta nostra, prudente): warfarin <b>5</b>, fenprocumone <b>7</b>, acenocumarolo <b>4</b>. Se non c'è nessun fattore la ESC/EACTS 2025 ammette 3–4 giorni (IIb B).");
+      hp += passo("·", "Nessuno dei quattro fattori: si può fare <b>senza bridging</b> " + corPill("IIb", "B") + pgs(ESC + "Rec. Table 15, p. 4694") + ".");
+      hp += passo("·", "Almeno un fattore: <b>con bridging</b> " + corPill("IIa", "B") + pgs(ESC + "Rec. Table 15 nota e, p. 4694") + ".");
+      hp += nota("", "Rispondi sui fattori al passo 1: qui compare se il bridging serve, e con quale eparina.");
     } else if (pr.esito === "urgente") {
       hp += '<div class="esito">' + chip("k4", "correggere l'INR") + "</div>";
-      hp += nota("", "Procedura maggiore urgente: <b>concentrato di complesso protrombinico a 4 fattori</b> per correggere in tempo l'INR, se serve" + pgs(ESC + "p. 4693") + ". Dopo l'intervento, bridging e VKA come nella chirurgia elettiva, cioè " + (rischioTE(s) ? "con bridging (rischio tromboembolico moderato-alto)" : "senza bridging (aortica di nuova generazione senza fattori)") + pgs(ESC + "Tab. 11, p. 4694") + ".");
+      hp += nota("", "Procedura maggiore urgente: <b>concentrato di complesso protrombinico a 4 fattori</b> per correggere in tempo l'INR, se serve" + pgs(ESC + "p. 4693") + ". Dopo l'intervento, bridging e VKA come nella chirurgia elettiva, cioè " + (rischioTE(s) === null ? "<b>con bridging</b> se c'è almeno un fattore protrombotico, <b>senza bridging</b> se non ce n'è nessuno (<b>manca la risposta al passo 1</b>)" : rischioTE(s) ? "con bridging (rischio tromboembolico moderato-alto)" : "senza bridging (aortica di nuova generazione senza fattori)") + pgs(ESC + "Tab. 11, p. 4694") + ".");
     } else {
       hp += '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + pr.perche + "</span></div>";
     }
-    if (pr.esito && s.pesoestremo && (pr.esito === "bridging" || pr.esito === "urgente")) hp += nota("info", "Obesità grave o sottopeso: può essere utile dosare l'<b>anti-Xa al picco e a valle</b> per regolare l'LMWH" + pgs(ESC + "p. 4693") + ".");
+    if (pr.esito === "senzabridging" || (pr.esito === "urgente" && rischioTE(s) === false)) hp += nota("info", "Senza bridging non vuol dire senza profilassi: dopo l'intervento quella del <b>tromboembolismo venoso</b>, meccanica e farmacologica, si fa se è indicata" + pgs(ESC + "Tab. 11, p. 4694") + ".");
+    if (pr.esito && s.pesoestremo && (pr.esito === "bridging" || pr.esito === "incerto" || pr.esito === "urgente")) hp += nota("info", "Obesità grave o sottopeso: può essere utile dosare l'<b>anti-Xa al picco e a valle</b> per regolare l'LMWH" + pgs(ESC + "p. 4693") + ".");
     if (pr.esito && s.ckd) hp += nota("", "<b>Rene:</b> nella CKD stadio IV–V il bridging si fa con <b>UFH</b>, l'eparina del rene grave" + pgs(ESC + "Tab. 11, p. 4694") + ". Accanto, " + schedaUFH() + ". Altri aggiustamenti per eGFR non sono riportati nella fonte — DA VERIFICARE.");
-    if (s.ei && (pr.esito === "bridging" || pr.esito === "senzabridging" || pr.esito === "urgente")) hp += nota("info", "<b>Endocardite</b> (casella al passo 3): questo passo è scritto per la chirurgia non cardiaca e le procedure. Se l'intervento è la chirurgia dell'endocardite e non c'è stato un ictus, la ESC 2023 sostituisce l'AVK con l'<b>eparina non frazionata</b>, sotto stretto monitoraggio " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".");
+    if (s.ei && (pr.esito === "bridging" || pr.esito === "incerto" || pr.esito === "senzabridging" || pr.esito === "urgente")) hp += nota("info", "<b>Endocardite</b> (casella al passo 3): questo passo è scritto per la chirurgia non cardiaca e le procedure. Se l'intervento è la chirurgia dell'endocardite e non c'è stato un ictus, la ESC 2023 sostituisce l'AVK con l'<b>eparina non frazionata</b>, sotto stretto monitoraggio " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ".");
     el("outProc").innerHTML = hp;
 
     /* 3 · eventi */
@@ -611,13 +647,22 @@ html.js.motore-ko #nomotore{display:block}
       he += '<div class="esito">' + chip("k2", "INR " + nf(s.inr)) + "</div>";
       he += nota("info", "INR 4,5–10 senza sanguinamento: sospensione temporanea del VKA. La vitamina K per os <b>non ha dato beneficio</b> in aggiunta, con una tendenza a minor sicurezza" + pgs(ESC + "p. 4693") + ".");
     } else if (s.inr !== null) {
-      he += '<div class="esito">' + chip("k0", "INR " + nf(s.inr)) + '<span class="muted">' + (tg.t !== null ? confronto(s.inr, tg) : "confronto col target: servono tipo e posizione") + "</span></div>";
+      he += '<div class="esito">' + chip("k0", "INR " + nf(s.inr)) + '<span class="muted">' + (tg.t !== null ? confronto(s.inr, tg) : tg.manca ? "confronto col target: manca la risposta sui fattori protrombotici (passo 1)" : "confronto col target: servono tipo e posizione") + "</span></div>";
     }
+    /* scritto senza virgola: 31 per 3,1, ma anche 12 per 1,2, che e' il paziente sotto range */
+    var senzaVirgola = s.inr !== null && !/[.,]/.test(el("inr").value);
+    if (s.inr !== null && s.inr > 20) he = nota("stop", "<b>INR " + nf(s.inr) + ": controlla il valore, forse manca la virgola.</b>" + (s.sang !== "maggiore" ? " Se è giusto, vale la riga qui sotto." : "")) + SPAZIO + he;
+    else if (s.inr !== null && s.inr < 0.8) he = nota("stop", "<b>INR " + nf(s.inr) + ": controlla il valore.</b>") + SPAZIO + he;
+    else if (senzaVirgola && s.inr >= 10 && s.sang !== "maggiore") he = nota("stop", "<b>INR " + nf(s.inr) + ": è giusto, o volevi scrivere " + (s.inr / 10).toFixed(1).replace(".", ",") + "?</b> Controlla prima di seguire la riga qui sotto.") + SPAZIO + he;
+    if (a !== null && s.sang === "") he += nota("", "<b>Non hai detto se c'è un sanguinamento.</b> La riga qui sopra vale solo <b>senza sanguinamento</b>. Se ce n'è uno maggiore, scegli «maggiore o pericoloso per la vita»; del sanguinamento minore la fonte non parla.");
+    /* la casella si tocca qui: sul telefono gli avvisi dei passi 1 e 2 restano fuori schermo */
+    if (embFuori) he = nota("stop", "<b>Se l'embolia è degli ultimi 12 mesi, spuntala anche al passo 1</b>: cambia il target" + (tg.riga === "B" ? ", e con una procedura maggiore anche il bridging" : "") + pgs(ESC + "Tab. 10 nota a, p. 4693" + (tg.riga === "B" ? "; Rec. Table 15 nota e, p. 4694" : "")) + "." + (s.ei ? " Un embolo settico al passo 1 non si segna: è una lettura dello strumento." : "")) + SPAZIO + he;
     if (s.embolico && s.ei) he += eiEmbolia(s, tg);
     else if (s.embolico) {
-      var nuovo = tg.t !== null ? " — qui da " + nf(tg.t) + " (" + tg.r + ") a <b>" + nf(tg.t + 0.5) + " (" + spostaRange(tg.r) + ")</b>" : "";
+      var nuovo = tg.t !== null ? " — qui da " + nf(tg.t) + " (" + tg.r + ") a <b>" + nf(tg.t + 0.5) + " (" + spostaRange(tg.r) + ")</b>" : tg.manca ? " (da quale target si parte lo dice la risposta sui fattori, al passo 1)" : "";
       he += nota("", "Evento tromboembolico maggiore con INR adeguato: <b>aumentare il target e il range di 0,5</b>" + nuovo + ", oppure <b>aggiungere ASA 75–100 mg/die</b> " + corPill("IIa", "C") + pgs(ESC + "Rec. Table 14, p. 4693; p. 4691") + ".");
     }
+    if (s.embolico && s.evento && tg.t !== null) he += nota("", "<b>È lo stesso evento segnato al passo 1?</b> Allora il target del passo 1, " + nf(tg.t) + " (" + tg.r + "), lo conta già: se aggiungere altri 0,5 la fonte non lo dice" + pgs(ESC + "Tab. 10, p. 4693; p. 4691") + ".");
     if (!he) he = '<div class="esito">' + chip("kx", "—") + '<span class="muted">nessun evento indicato</span></div>';
     if (s.ei) he += eiSempre(s);
     el("outEvento").innerHTML = he;
@@ -635,9 +680,9 @@ html.js.motore-ko #nomotore{display:block}
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
 
     function bar(id, k, t) { var b = el(id); b.className = "cat " + k; b.innerHTML = t; }
-    bar("barInr", tg.t !== null ? "k1" : "kx", tg.t !== null ? nf(tg.t) + " (" + tg.r + ")" : "—");
-    var ptxt = { continua:"continuare", bridging:"stop + bridging", senzabridging:"stop, no bridging", urgente:"PCC" };
-    bar("barProc", pr.esito ? (pr.esito === "continua" ? "k0" : "k3") : "kx", pr.esito ? ptxt[pr.esito] : "—");
+    bar("barInr", tg.t !== null ? "k1" : tg.manca ? "k2" : "kx", tg.t !== null ? nf(tg.t) + " (" + tg.r + ")" : tg.manca ? "manca la risposta" : "—");
+    var ptxt = { continua:"continuare", bridging:"stop + bridging", senzabridging:"stop, no bridging", incerto:"stop, bridging da decidere", urgente:"PCC" };
+    bar("barProc", pr.esito ? (pr.esito === "continua" ? "k0" : pr.esito === "incerto" ? "k2" : "k3") : "kx", pr.esito ? ptxt[pr.esito] : "—");
   }
 
   function motiviTE(s) {
