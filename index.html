@@ -163,6 +163,7 @@ document.addEventListener("input",function(ev){
   .c1 { background:var(--cor-1); } .c2a { background:var(--cor-2a); color:#1D1602; } .c2b { background:var(--cor-2b); } .c3 { background:var(--cor-3); }
   .prov { display:inline-block; font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; border-radius:4px; padding:1px 6px; background:var(--accent-blue-bg); color:#0C447C; }
   @media (prefers-color-scheme: dark) { .prov { background:#18283A; color:#9CC6F2; } }
+  .nb { white-space:nowrap; }
   .pg { font-family:var(--mono); font-size:11px; color:var(--text-muted); white-space:nowrap; }
   .nota { border-left:3px solid var(--accent-amber); background:var(--accent-amber-bg); border-radius:0 8px 8px 0; padding:7px 11px; margin-top:8px; font-size:13.5px; }
   .nota.info { border-left-color:var(--accent-blue); background:var(--accent-blue-bg); }
@@ -327,10 +328,11 @@ html.js.motore-ko #nomotore{display:block}
 
 <div class="foot">
   <strong>Fonte.</strong> Praz F, Borger MA, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. <em>Eur Heart J</em> 2025;46:4635–4736 — target INR (Tab. 10 con le note a–c, p. 4693), raccomandazioni sulla terapia antitrombotica della MHV (Rec. Table 14, p. 4693), chirurgia non cardiaca e procedure (Rec. Table 15 con le note c–e e Tab. 11, p. 4694), terapia postoperatoria, prevenzione e gestione del sanguinamento (§14.3.1, pp. 4691–4693). Ogni numero mostrato porta la pagina.<br>
-  <strong>Giorni di sospensione per molecola.</strong> Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <em>Eur Heart J</em> 2022;43:3826–3924 — Supplementary data, Fig. S2, p. 10.<br>
+  <strong>Giorni di sospensione per molecola.</strong> Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <em>Eur Heart J</em> 2022;43:3826–3924 — Supplementary data, Fig. S2, p. 10. Per l'eparina dopo un intervento ad alto rischio emorragico, Tab. 9, p. 3858, § 5.3.2.1.3, p. 3864, e la nota b della stessa figura.<br>
+  <strong>INR alto e vitamina K.</strong> Accanto alla ESC/EACTS 2025 (p. 4693), le schede tecniche AIFA di warfarin, § 4.2 e 4.9, acenocumarolo, § 4.9, e fitomenadione, § 4.2, lette il 26/12/2026.<br>
   <strong>Endocardite.</strong> Delgado V, Ajmone Marsan N, de Waha S, et al. 2023 ESC Guidelines for the management of endocarditis. <em>Eur Heart J</em> 2023;44:3948–4042, doi:10.1093/eurheartj/ehad193 — antitrombotici e trombolisi contro l'embolia, anticoagulante con un'indicazione preesistente (§ 9.1, p. 3991), antitrombotici nell'endocardite (§ 12.11 e Rec. Table 22, p. 4009). Il percorso completo è nella scheda 13, endocardite.<br>
   <strong>Rene dell'eparina non frazionata.</strong> Accanto alla Tab. 11 (p. 4694), la scheda tecnica di eparina sodica, § 4.2–4.4 (AIFA, revisione 23/02/2024), letta il 03/10/2026 come nel prontuario della scheda 10, fibrillazione atriale.<br><br>
-  Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Le dosi di eparina, vitamina K endovena, concentrato di complesso protrombinico oltre alla dose d'inizio e PPI non sono pubblicate nella linea guida: lo strumento non le inventa. Non salva i dati e non li invia in rete.
+  Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica</strong>. Le dosi di eparina, concentrato di complesso protrombinico oltre alla dose d'inizio e PPI non sono pubblicate nella linea guida: lo strumento non le inventa. Non salva i dati e non li invia in rete.
 </div>
 
 </div>
@@ -406,7 +408,26 @@ html.js.motore-ko #nomotore{display:block}
        Rec. Table 14 IIa B (aterosclerosi sintomatica), con la stessa ragione
        della D19. Se e' gia' in corso (casella «ASA gia' in corso», solo con
        l'endocardite) lo strumento lo dice e rimanda allo specialista
-       (Endocarditis Team, § 12.11, p. 4009). A casella spenta niente cambia. */
+       (Endocarditis Team, § 12.11, p. 4009). A casella spenta niente cambia.
+     Precisazioni del 26/12/2026, nessun target cambia:
+     - eparina a dose terapeutica dopo un intervento ad alto rischio
+       emorragico: 48-72 h dopo l'emostasi (ESC 2022 chirurgia non cardiaca,
+       p. 3864, e Suppl. Fig. S2 nota b, p. 10; che cosa e' alto rischio:
+       Tab. 9, p. 3858), come nel Tool Anticoagulanti
+       chirurgia; la ESC/EACTS 2025 scrive entro 24 h o appena sicuro.
+     - INR >10 senza sanguinamento: il VKA si sospende (scheda tecnica AIFA
+       di warfarin, § 4.2, INR >5, e § 4.9, con o senza sanguinamento; quella
+       di acenocumarolo, § 4.9, con INR >9 e sanguinamento non
+       significativo); la ESC/EACTS 2025 non lo scrive.
+       Dose della vitamina K1 per os: 2,0-3,0 mg ESC/EACTS 2025; le schede
+       2,5-5 mg (fitomenadione § 4.2, INR >=9; acenocumarolo § 4.9, INR >9) e
+       1-2 mg (warfarin § 4.9). Con INR 5-10 la scheda di fitomenadione la
+       prevede, la ESC/EACTS 2025 no: vale la seconda.
+     - vitamina K ev nel sanguinamento maggiore: 5-10 mg (fitomenadione
+       § 4.2, in almeno 30 secondi; acenocumarolo § 4.9, <=1 mg/minuto).
+     - complesso protrombinico «non-activated» nel sanguinamento maggiore
+       (p. 4693); nell'urgenza la fonte non lo scrive.
+     - piu' protesi: la fonte dice solo «number of valves» (p. 4691). */
   var T = {
     A: { no:{ t:3, r:"2,5–3,5" }, si:{ t:3.5, r:"3–4" } },
     B: { no:{ t:2.5, r:"2–3" }, si:{ t:3, r:"2,5–3,5" }, emo:{ t:2, r:"1,5–2,5" } }
@@ -514,7 +535,7 @@ html.js.motore-ko #nomotore{display:block}
     h += passo("4", "<b>Emorragia intracranica</b>: <b>non l'AVK</b>. Si riparte con l'<b>eparina non frazionata</b> appena possibile, dopo la discussione multidisciplinare " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ". Dose dell'eparina: non pubblicata — DA VERIFICARE; " + reneUFH() + ".");
     h += passo("5", "<b>Sanguinamento non intracranico, senza ictus, con chirurgia probabile</b> (per esempio endocardite da <i>S. aureus</i>): al posto dell'AVK l'<b>eparina non frazionata</b>, sotto stretto monitoraggio " + corPill("IIa", "C") + pgs(EI + "Rec. Table 22, p. 4009") + ". Dose e rene come al passo 4.");
     h += passo("6", "<b>Sanguinamento non intracranico, senza chirurgia probabile</b>: quando riprendere, la ESC 2023 non lo dice. Nell'endocardite sinistra l'anticoagulante che ha un'indicazione preesistente si continua, se non ci sono altre controindicazioni" + pgs(EI + "§ 9.1, p. 3991, testo senza classe") + ": l'AVK torna quando il sanguinamento è sotto controllo" + pgs(ESC + "p. 4693") + ".");
-    h += nota("info", "Sulla correzione dell'INR — concentrato di complesso protrombinico, vitamina K — la ESC 2023 tace: i passi 1–3 restano quelli della ESC/EACTS 2025.");
+    h += nota("info", "Sulla correzione dell'INR — concentrato di complesso protrombinico, vitamina K — la ESC 2023 tace: i passi 1–3 restano quelli scritti sopra.");
     return h;
   }
   /* Embolia con l'endocardite (decisione del medico, 24/10/2026): «se l'embolo
@@ -537,6 +558,11 @@ html.js.motore-ko #nomotore{display:block}
      cardiaca, Suppl. Fig. S2, p. 10, letta sull'immagine il 24/12/2026. */
   function giorniMolecola() {
     return "<b>Giorni per molecola</b>: warfarin <b>5</b>, fenprocumone <b>7</b>, acenocumarolo <b>3</b>" + pgs(NCS + "Suppl. Fig. S2, p. 10") + ".";
+  }
+  /* solo l'eparina a dose terapeutica aspetta: il VKA riparte, e nell'attesa
+     c'e' la profilassi. Stessa scelta del Tool Anticoagulanti chirurgia. */
+  function eparinaDopo(s) {
+    return nota("", "<b>Se " + (rischioTE(s) === null ? "si fa il bridging e " : "") + "l'intervento è ad alto rischio emorragico</b>" + pgs(NCS + "Tab. 9, p. 3858") + ", l'eparina a dose terapeutica aspetta <b>48–72 h</b> da quando l'emostasi è assicurata" + pgs(NCS + "p. 3864; Suppl. Fig. S2 nota b, p. 10") + ". <b>Il VKA invece riparte</b> entro 24 h, o appena è sicuro. Nell'attesa, la <b>profilassi del tromboembolismo venoso</b> appropriata, meccanica e farmacologica" + pgs(ESC + "Tab. 11, p. 4694") + ". Per l'eparina la ESC/EACTS 2025 scrive «entro 24 h» o appena è sicuro: aspettare è una scelta nostra.");
   }
   function eiSempre(s) {
     var t = "<b>Endocardite · ESC 2023.</b> Da sola non è un'indicazione ad antitrombotici o anticoagulanti" + pgs(EI + "§ 12.11, p. 4009") + ".";
@@ -605,7 +631,8 @@ html.js.motore-ko #nomotore{display:block}
       hp += passo("1", "Sospendere il VKA <b>almeno 4 giorni</b> prima; INR <b>&lt;1,5</b> il giorno dell'intervento " + corPill("I", "B") + pgs(ESC + "Rec. Table 15, p. 4694"));
       hp += nota("info", giorniMolecola() + " Con la valvola meccanica l'acenocumarolo resta ad <b>almeno 4</b>: lo chiede la ESC/EACTS 2025, più recente.");
       hp += passo("2", "Bridging con <b>" + eparina(s) + "</b>, iniziato appena l'INR scende sotto il range terapeutico" + pgs(ESC + "Tab. 11, p. 4694") + ". Dose dell'eparina: <b>non pubblicata</b> nella fonte — DA VERIFICARE.");
-      hp += passo("3", "Dopo l'intervento: bridging con <b>" + (s.ckd ? "UFH, per la CKD IV–V" : "UFH o LMWH") + "</b> <b>entro 24 h</b> (dalla prima giornata, o appena sicuro) e VKA ripreso <b>entro 24 h</b>" + pgs(ESC + "Rec. Table 15 nota d e Tab. 11, p. 4694") + ".");
+      hp += passo("3", "Dopo l'intervento: bridging con <b>" + (s.ckd ? "UFH, per la CKD IV–V" : "UFH o LMWH") + "</b> <b>entro 24 h</b> (dalla prima giornata, o appena sicuro; se l'intervento è ad alto rischio emorragico vale la nota qui sotto) e VKA ripreso <b>entro 24 h</b>" + pgs(ESC + "Rec. Table 15 nota d e Tab. 11, p. 4694") + ".");
+      hp += eparinaDopo(s);
       hp += nota("info", "Rischio tromboembolico moderato-alto perché " + motiviTE(s).join(", ") + pgs(ESC + "Rec. Table 15 nota e, p. 4694") + ".");
     } else if (pr.esito === "senzabridging") {
       hp += '<div class="esito">' + chip("k1", "sospendere senza bridging") + corPill("IIb", "B") + "</div>";
@@ -622,6 +649,7 @@ html.js.motore-ko #nomotore{display:block}
     } else if (pr.esito === "urgente") {
       hp += '<div class="esito">' + chip("k4", "correggere l'INR") + "</div>";
       hp += nota("", "Procedura maggiore urgente: <b>concentrato di complesso protrombinico a 4 fattori</b> per correggere in tempo l'INR, se serve" + pgs(ESC + "p. 4693") + ". Dopo l'intervento, bridging e VKA come nella chirurgia elettiva, cioè " + (rischioTE(s) === null ? "<b>con bridging</b> se c'è almeno un fattore protrombotico, <b>senza bridging</b> se non ce n'è nessuno (<b>manca la risposta al passo 1</b>)" : rischioTE(s) ? "con bridging (rischio tromboembolico moderato-alto)" : "senza bridging (aortica di nuova generazione senza fattori)") + pgs(ESC + "Tab. 11, p. 4694") + ".");
+      if (rischioTE(s) !== false) hp += eparinaDopo(s);
     } else {
       hp += '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + pr.perche + "</span></div>";
     }
@@ -635,17 +663,20 @@ html.js.motore-ko #nomotore{display:block}
     var he = "", a = inrAlto(s);
     if (s.sang === "maggiore") {
       he += '<div class="esito">' + chip("k4", "sanguinamento maggiore") + "</div>";
-      he += passo("1", "Sospendere il VKA; reversal con <b>concentrato di complesso protrombinico a 4 fattori</b>, preferito al plasma fresco congelato" + pgs(ESC + "p. 4693") + (s.ei ? ". Con l'endocardite si interrompono anticoagulante e antiaggreganti, emorragia intracranica compresa " + corPill("I", "C") + pgs(EI + "Rec. Table 22, p. 4009") + "." : ""));
+      he += passo("1", "Sospendere il VKA; reversal con <b>concentrato di complesso protrombinico a 4 fattori, non attivato</b>, preferito al plasma fresco congelato" + pgs(ESC + "p. 4693") + (s.ei ? ". Con l'endocardite si interrompono anticoagulante e antiaggreganti, emorragia intracranica compresa " + corPill("I", "C") + pgs(EI + "Rec. Table 22, p. 4009") + "." : ""));
       he += passo("2", "Nelle protesi più trombogeniche si può considerare una dose d'inizio ridotta: <b>12,5 invece di 25 UI/kg</b>" + pgs(ESC + "p. 4693") + ". La fonte non elenca quali protesi siano «più trombogeniche».");
-      he += passo("3", "Insieme, <b>vitamina K1</b>: per via ev corregge l'INR circa <b>4 ore prima</b> che per os, senza differenze a 24 h" + pgs(ESC + "p. 4693") + ". Dose della vitamina K ev: non pubblicata — DA VERIFICARE.");
+      he += passo("3", "Insieme, <b>vitamina K1</b>: per via ev corregge l'INR circa <b>4 ore prima</b> che per os, senza differenze a 24 h" + pgs(ESC + "p. 4693") + ". Dose ev: la ESC/EACTS 2025 non la dà; le schede tecniche di fitomenadione" + pgs("§ 4.2") + " e acenocumarolo" + pgs("§ 4.9") + " danno <b>5–10 mg</b>, lentamente: in almeno 30 secondi la prima, a non più di 1 mg/minuto la seconda. La più lenta è la più prudente (scelta nostra). La scheda di warfarin dà altro: <span class='nb'>5–25 mg</span> parenterale, se un piccolo sanguinamento si estende" + pgs("§ 4.9") + ". Del rene la scheda di fitomenadione non parla — DA VERIFICARE. Dopo la vitamina K il VKA può rispondere meno per un periodo" + pgs("fitomenadione § 4.5; warfarin § 4.9") + ".");
       if (s.ei) he += eiSanguinamento();
       else he += passo("4", "Riprendere il VKA <b>appena il sanguinamento è controllato</b>" + pgs(ESC + "p. 4693") + ".");
     } else if (a === "vitk") {
       he += '<div class="esito">' + chip("k3", "INR " + nf(s.inr)) + "</div>";
-      he += nota("", "INR &gt;10 senza sanguinamento: <b>vitamina K1 per os 2,0–3,0 mg</b>, evitando l'ipercorrezione" + pgs(ESC + "p. 4693") + ".");
+      he += nota("", "INR &gt;10 senza sanguinamento: <b>sospendere il VKA</b>" + pgs("scheda tecnica di warfarin, § 4.2 e 4.9") + " e dare <b>vitamina K1 per os 2,0–3,0 mg</b>, evitando l'ipercorrezione" + pgs(ESC + "p. 4693") + ".");
+      he += nota("", "Quando riprendere il VKA, senza sanguinamento, non lo dicono né la ESC/EACTS 2025 né le schede tecniche: <b>l'INR si ricontrolla presto e il VKA non resta fermo a lungo</b> (indicazione nostra), perché senza anticoagulante la valvola può trombizzare" + pgs(ESC + "p. 4691") + ".");
+      he += nota("info", "La sospensione la ESC/EACTS 2025 qui non la scrive; la scheda di acenocumarolo la scrive per l'INR &gt;9 con un sanguinamento non significativo" + pgs("§ 4.9") + ". <b>La dose resta 2,0–3,0 mg</b>: è l'unica, fra queste fonti, scritta per la valvola meccanica; tenerla è una scelta nostra. Le schede tecniche ne danno altre: fitomenadione <span class='nb'>2,5–5 mg</span> con INR ≥9" + pgs("§ 4.2") + "; acenocumarolo <span class='nb'>2,5–5 mg</span> con INR &gt;9 e sanguinamento non significativo" + pgs("§ 4.9") + "; warfarin <span class='nb'>1–2 mg</span> se necessario, per os o parenterale, senza una soglia di INR" + pgs("§ 4.9") + ". Del rene la scheda di fitomenadione non parla — DA VERIFICARE.");
     } else if (a === "sospendi") {
       he += '<div class="esito">' + chip("k2", "INR " + nf(s.inr)) + "</div>";
       he += nota("info", "INR 4,5–10 senza sanguinamento: sospensione temporanea del VKA. La vitamina K per os <b>non ha dato beneficio</b> in aggiunta, con una tendenza a minor sicurezza" + pgs(ESC + "p. 4693") + ".");
+      if (s.inr >= 5) he += nota("info", "Con la valvola meccanica qui <b>niente vitamina K</b>: è una scelta nostra, perché la ESC/EACTS 2025 non riporta un beneficio. La scheda tecnica di fitomenadione invece la prevede, per os: " + (s.inr >= 9 ? "<span class='nb'>2,5–5 mg</span> con INR ≥9" : "<span class='nb'>1–2,5 mg</span> con INR ≥5 e &lt;9, o <span class='nb'>2–5 mg</span> per una correzione rapida") + pgs("§ 4.2") + ".");
     } else if (s.inr !== null) {
       he += '<div class="esito">' + chip("k0", "INR " + nf(s.inr)) + '<span class="muted">' + (tg.t !== null ? confronto(s.inr, tg) : tg.manca ? "confronto col target: manca la risposta sui fattori protrombotici (passo 1)" : "confronto col target: servono tipo e posizione") + "</span></div>";
     }
@@ -654,7 +685,7 @@ html.js.motore-ko #nomotore{display:block}
     if (s.inr !== null && s.inr > 20) he = nota("stop", "<b>INR " + nf(s.inr) + ": controlla il valore, forse manca la virgola.</b>" + (s.sang !== "maggiore" ? " Se è giusto, vale la riga qui sotto." : "")) + SPAZIO + he;
     else if (s.inr !== null && s.inr < 0.8) he = nota("stop", "<b>INR " + nf(s.inr) + ": controlla il valore.</b>") + SPAZIO + he;
     else if (senzaVirgola && s.inr >= 10 && s.sang !== "maggiore") he = nota("stop", "<b>INR " + nf(s.inr) + ": è giusto, o volevi scrivere " + (s.inr / 10).toFixed(1).replace(".", ",") + "?</b> Controlla prima di seguire la riga qui sotto.") + SPAZIO + he;
-    if (a !== null && s.sang === "") he += nota("", "<b>Non hai detto se c'è un sanguinamento.</b> La riga qui sopra vale solo <b>senza sanguinamento</b>. Se ce n'è uno maggiore, scegli «maggiore o pericoloso per la vita»; del sanguinamento minore la fonte non parla.");
+    if (a !== null && s.sang === "") he += nota("", "<b>Non hai detto se c'è un sanguinamento.</b> Quello che leggi qui sopra vale solo <b>senza sanguinamento</b>. Se ce n'è uno maggiore, scegli «maggiore o pericoloso per la vita»; del sanguinamento minore la ESC/EACTS 2025 non parla, ne parlano le schede tecniche di acenocumarolo" + pgs("§ 4.9") + " e fitomenadione" + pgs("§ 4.2") + ".");
     /* la casella si tocca qui: sul telefono gli avvisi dei passi 1 e 2 restano fuori schermo */
     if (embFuori) he = nota("stop", "<b>Se l'embolia è degli ultimi 12 mesi, spuntala anche al passo 1</b>: cambia il target" + (tg.riga === "B" ? ", e con una procedura maggiore anche il bridging" : "") + pgs(ESC + "Tab. 10 nota a, p. 4693" + (tg.riga === "B" ? "; Rec. Table 15 nota e, p. 4694" : "")) + "." + (s.ei ? " Un embolo settico al passo 1 non si segna: è una lettura dello strumento." : "")) + SPAZIO + he;
     if (s.embolico && s.ei) he += eiEmbolia(s, tg);
@@ -672,10 +703,10 @@ html.js.motore-ko #nomotore{display:block}
       nota("info", "<b>PPI</b> a tutti i portatori di MHV, soprattutto con fattori di rischio emorragico aggiuntivi (anziani, antiaggreganti, FANS, INR alto, alcol): riducono il sanguinamento GI alto di circa il 40%" + pgs(ESC + "p. 4693") + ". Dose non pubblicata — DA VERIFICARE.");
 
     var lim = [];
-    lim.push("Le <b>dosi di UFH e LMWH</b> del bridging, della vitamina K ev e del PPI non sono nella fonte.");
-    lim.push("Le procedure minori sono quelle della nota c della Rec. Table 15. La Tab. S6 del supplementare (p. 6) divide le procedure in tre fasce di rischio emorragico, e mette endoscopie con o senza biopsia e coronarografia fra quelle a rischio basso-intermedio (la coronarografia per via radiale può essere molto basso): per il VKA vale la Rec. Table 15.");
+    lim.push("Le <b>dosi di UFH e LMWH</b> del bridging e del PPI non sono nella fonte; quella della vitamina K ev viene dalle schede tecniche.");
+    lim.push("Le procedure minori sono quelle della nota c della Rec. Table 15. La Tab. S6 del supplementare (p. 6) divide le procedure in tre fasce di rischio emorragico, e mette endoscopie con o senza biopsia e coronarografia fra quelle a rischio basso-intermedio (la coronarografia per via radiale può essere molto basso): per il VKA vale la Rec. Table 15. Per l'eparina dopo l'intervento vale la Tab. 9 della ESC 2022 sulla chirurgia non cardiaca (p. 3858): la resezione del colon, ad alto rischio nella Tab. S6, lì è a rischio basso.");
     lim.push("Il <b>rene</b>: la fonte dà solo l'UFH nella CKD IV–V per il bridging.");
-    lim.push("Più protesi in posizioni diverse: vale il target della protesi con la riga più alta; lo strumento ne considera una.");
+    lim.push("Più protesi: per scegliere il target la fonte chiede di considerare anche il <b>numero di valvole</b>, senza dire come" + pgs(ESC + "p. 4691") + ". Prendere la protesi con il target più alto è una <b>scelta nostra</b>; lo strumento ne considera una per volta.");
     if (s.ei) lim.push("Endocardite (ESC 2023): lo strumento non chiede se il sanguinamento è intracranico, se c'è stato un ictus né se la chirurgia è probabile, e mostra i rami uno accanto all'altro; la dose dell'eparina non frazionata non è nella fonte. Le righe della Rec. Table 22 sono di livello C. Se un embolo è settico lo stabilisce chi compila: lo strumento non lo chiede. «In corso o recente»: per «recente» la fonte non dà un tempo. L'ASA, con l'endocardite, non si propone di iniziarla in nessun punto (decisione del medico, 24/10/2026); se è già in corso lo strumento non decide se continuarla.");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
 
